@@ -254,28 +254,20 @@ button {
 }
 
 .discovery__results {
+  list-style: none;
   width: 100%;
-  border-collapse: collapse;
 }
 
-.discovery__results th,
-.discovery__results td {
-  padding: 0.8rem;
-  text-align: left;
+.discovery__results li {
+  background-color: #efefef;
   border: 1px solid var(--border-color);
+  padding: 1rem;
+  margin-bottom: 1rem;
 }
 
-.discovery__results th {
-  background-color: #3498db;
-  color: white;
-}
-
-.discovery__results tbody tr:nth-child(odd) {
-  background-color: #dceef8;
-}
-
-.discovery__results tbody tr:nth-child(even) {
-  background-color: #f1f7fa;
+.discovery__results a {
+  color: var(--link-color);
+  text-decoration: none;
 }
 
 .discovery__map img {
@@ -290,6 +282,10 @@ button {
   color: white;
   padding: 0.5rem;
   text-align: center;
+}
+
+#map { 
+  height: 500px;
 }
 
 /* ### TODO ### Styles for Footer Component */
