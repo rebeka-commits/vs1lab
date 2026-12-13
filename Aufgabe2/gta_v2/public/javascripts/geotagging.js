@@ -166,3 +166,5 @@ function updateLocation() {
 document.addEventListener("DOMContentLoaded", () => {
   updateLocation();
 });
+
+//python3 -m http.server 8000
