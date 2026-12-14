@@ -25,7 +25,46 @@
  */
 class InMemoryGeoTagStore{
 
-    // TODO: ... your code here ...
+    #geoTags = [];
+
+    addGeoTag(geoTag) {
+        this.#geoTags.push(geoTag);
+    }
+
+    removeGeoTag(name) {
+        this.#geoTags = this.#geoTags.filter(
+            geoTag => geoTag.name !== name
+        );
+    }
+
+    getNearbyGeoTags(latitude, longitude, radius) {
+        return this.#geoTags.filter(geoTag => {
+
+            const lat1 = latitude * Math.PI / 180;
+            const lat2 = geoTag.latitude * Math.PI / 180;
+
+            const dLat = (geoTag.latitude - latitude) * Math.PI / 180;
+            const dLon = (geoTag.longitude - longitude) * Math.PI / 180;
+
+            const a = Math.sin(dLat / 2) ** 2
+                + Math.cos(lat1) * Math.cos(lat2)
+                * Math.sin(dLon / 2) ** 2;
+
+            const distance = 6371 * 2 * Math.atan2(
+                Math.sqrt(a), Math.sqrt(1 - a)
+            );
+
+            return distance <= radius;
+        });
+    }
+
+    searchNearbyGeoTags(latitude, longitude, radius, keyword) {
+        return this.getNearbyGeoTags(latitude, longitude, radius)
+            .filter(geoTag =>
+                geoTag.name.toLowerCase().includes(keyword.toLowerCase())
+                || geoTag.hashtag.toLowerCase().includes(keyword.toLowerCase())
+            );
+    }
 
 }
 

@@ -4,6 +4,13 @@
 
 <html lang="en">
   <head>
+    <!-- Leaflet CSS and JavaScript (in this order) -->
+    <link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GeoTagApp</title>
@@ -123,31 +130,21 @@
 
         <div class="discovery_wrapper row">
           <div class="discovery__taglist col-6">
-            <table class="discovery__results" id="discoveryResults">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Latitude</th>
-                  <th>Longitude</th>
-                  <th>Hashtag</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Castle</td>
-                  <td>49.01379</td>
-                  <td>8.404435</td>
-                  <td>#sight</td>
-                </tr>
-                <tr>
-                  <td>IWI</td>
-                  <td>49.01379</td>
-                  <td>8.390071</td>
-                  <td>#edu</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <ul class="discovery__results">
+              <li>
+                  <a href="#">
+                      Castle (49.01379, 8.404435)<br>
+                      #sight
+                  </a>
+              </li>
+              <li>
+                  <a href="#">
+                      IWI (49.01379, 8.390071)<br>
+                      #edu
+                  </a>
+              </li>
+          </ul>
+        </div>
 
           <div id="map" class="discovery__map col-6">
             <img
@@ -164,5 +161,11 @@
     <footer class="footer">
       <span>(c) 2026 HKA_IWI_VSYS</span>
     </footer>
+
+    <!-- Load JavaScripts
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="./javascripts/geotagging.js"></script>
+    
   </body>
 </html>
